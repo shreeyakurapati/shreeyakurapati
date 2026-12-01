@@ -6,8 +6,8 @@ projects:{n:'Projects',d:'Things I’ve built and started.',x:.3,y:.76},
 writing:{n:'Writing',d:'Books, poetry, and journals.',x:.7,y:.74},
 questions:{n:'Questions',d:'Open questions and ideas I haven’t tried yet.',x:.5,y:.5}};
 const P=[
-{id:'rbc',s:'research',t:'Plasma and red blood cells',d:'How cold atmospheric plasma changes the shape of red blood cells in different salt solutions. First-author research with mentors at the Intelliscience Institute.',tags:['plasma','biology','image analysis'],rel:['vision','retina','igem'],
- meta:['First author and group leader','Intelliscience Institute','SCCUR 2025 · NCUR 2026 · SCCUR 2026','IEEE IECBES 2026, Malaysia'],
+{id:'rbc',s:'research',t:'Plasma and red blood cells',d:'How cold atmospheric plasma changes the shape of red blood cells in different salt solutions. First-author research with mentors at San Jose State University and Princeton University.',tags:['plasma','biology','image analysis'],rel:['vision','retina','igem'],
+ meta:['First author and group leader','SCCUR 2025 · NCUR 2026 · SCCUR 2026','IEEE IECBES 2026, Malaysia'],
  tl:[['2025','SCCUR talk: plasma-induced changes in red blood cell shape under varying saline conditions'],['Jan 2026','Reviewed the first round of blood-drop salinity images'],['2026','NCUR presentation'],['Jul 2026','Final round of plasma exposure experiments (July 22)'],['Oct 2026','Final version of the paper for IEEE IECBES in Malaysia, where it was accepted'],['2026','SCCUR talk: salinity-dependent effects of plasma on cell shape and clot formation']],
  sec:{
  'Research question':'How does cold atmospheric plasma (CAP) change the shape of red blood cells, and does the salt concentration of the surrounding solution change that effect?',
@@ -19,9 +19,9 @@ const P=[
  'Results and discussion':'Both salt concentration and plasma exposure changed cell shape, and the effect of plasma depended on the salt level. That fits the idea that plasma shifts the osmotic environment around the cells. It does not prove the mechanism, because we did not measure reactive species directly. That part is still a hypothesis.',
  'Limitations':'We ran a limited number of repeats. Clumped cells at 30 seconds probably caused some misclassification. Clotting was judged by eye, not measured. We did not test whether membranes stayed intact, and the image-analysis program has not yet been checked against hand-labeled images.',
  'What comes next':'More repeats so the results can be tested statistically, a finer range of salt concentrations around 0.9%, more exposure times between 0 and 30 seconds, direct measurement of hydrogen peroxide, nitrite, and nitrate, quantitative measures of clotting and membrane damage, and a check of the image-analysis program against manual labels.',
- 'My role':'I led our three-student research group and am first author on the paper and talks. Dr. Sohail Zaidi (San Jose State University and the Intelliscience Institute) provided the plasma equipment and image-analysis code, and Dr. Mikhail Shneider (Princeton University) gave feedback throughout. I worked on the image classification and analysis and the write-up.'}},
+ 'My role':'I led our three-student research group and am first author on the paper and talks. Dr. Sohail Zaidi (San Jose State University) provided the plasma equipment and image-analysis code, and Dr. Mikhail Shneider (Princeton University) gave feedback throughout. I worked on the image classification and analysis and the write-up.'}},
 {id:'swarm',s:'research',t:'Swarm robotics',d:'Using a mobile app to coordinate a group of small robots. Presented at IEEE, SCCUR, and NCUR.',tags:['robotics','swarms','coding'],rel:['vision','ai4m','rbc'],
- meta:['First author and group leader','Intelliscience Institute','IEEE 2023, 2025 · SCCUR 2024, 2025 · NCUR 2025'],
+ meta:['First author and group leader','IEEE 2023, 2025 · SCCUR 2024, 2025 · NCUR 2025'],
  tl:[['Mar 2023','IEEE poster and abstract'],['2024','SCCUR presentation: Arduino swarm analysis'],['2025','NCUR poster'],['2025','IEEE presentation and paper on a mobile app for swarm control'],['2025','SCCUR presentation']],
  sec:{
  'Research question':'Can a software interface that programs and coordinates each robot make a swarm move together more accurately?',
