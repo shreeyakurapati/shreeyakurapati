@@ -37,7 +37,10 @@ js/connectome.js  brain-shaped connectome page
 js/intro.js       nerve-signal loading intro (plays once per session)
 js/network.js     homepage network diagram
 js/fx.js          cursor, hover previews, scroll effects
-js/scenes.js      pinned scroll animations on the swarm robotics and red blood cell pages
+js/scenes.js      scroll animation engine, plus the swarm robotics and red blood cell scenes
+js/scenes2.js     scenes for iGEM, AI and racial bias, retina modeling, ASDRP, RubberDuck
+js/scenes3.js     scenes for ForREST, Synapse Sisters, Service, Silver Award
+js/scenes4.js     scenes for AI4Makers, business, the books, The Last Guest, the journal
 assets/           favicon and resume PDF (add images and PDFs here)
 ```
 
@@ -52,4 +55,4 @@ assets/           favicon and resume PDF (add images and PDFs here)
 - Reduced-motion settings are respected. The custom cursor and magnetic effects only run with a mouse.
 
 ## Scroll animations
-The swarm robotics and red blood cell pages each have a pinned scene drawn from scroll position (`js/scenes.js`). Each is a schematic, labeled as such on the page. To add one to another project, add an entry to `DEFS` (a `build` function that draws and returns an update function, a `step` function that picks the caption, and the captions). With reduced motion on, the scene shows one still frame and all captions.
+Every project page has a pinned scene drawn from scroll position (`js/scenes*.js`). Each is a schematic, labeled as such on the page. To add one to another project, call `SCENES.add(id, {...})` with the project id (a `build` function that draws and returns an update function, a `step` function that picks the caption, and the captions). With reduced motion on, the scene shows one still frame and all captions.
