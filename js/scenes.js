@@ -76,6 +76,13 @@ function rbc(S,svg){
   tracks[1].m.setAttribute('cx',lerp(tracks[1].x1,tracks[1].x2,pf));
   jet.setAttribute('opacity',inP*(.6+.25*Math.sin(t*90)))}}
 
+
+/* shared helpers for the other scene files */
+const win=(t,a,b,f=.05)=>Math.min(seg(t,a,a+f),1-seg(t,b-f,b)),steps=(...b)=>t=>b.filter(x=>t>=x).length;
+const mk=seed=>()=>(seed=(seed*16807)%2147483647)/2147483647;
+const stage=(S,svg)=>{const wide=S.W>=S.H*1.05,dw=wide?800:440,dh=wide?420:560,k=Math.min(S.W/dw,S.H/dh)*.96;
+ const g=el('g',{transform:`translate(${((S.W-dw*k)/2).toFixed(1)},${((S.H-dh*k)/2).toFixed(1)}) scale(${k.toFixed(3)})`},svg);return{g,dw,dh,wide}};
+
 const DEFS={
  swarm:{title:'Scroll animation: how a swarm is coordinated',label:'Six small robots start scattered, line up when an app sends commands, move together, then slowly drift from their expected positions.',note:'Schematic, not measured data',still:.74,build:swarm,
   step:t=>t<.2?0:t<.46?1:t<.74?2:3,
@@ -98,4 +105,4 @@ function mount(){cur=null;const root=document.getElementById('scn');if(!root)ret
  cur={draw,layout};layout()}
 addEventListener('scroll',()=>{if(cur&&!still&&!raf)raf=requestAnimationFrame(()=>{raf=0;cur&&cur.draw()})},{passive:true});
 addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>cur&&cur.layout(),150)});
-return{html,mount}})();
+return{html,mount,add:(id,d)=>{DEFS[id]=d},h:{el,txt,clamp,seg,ease,lerp,win,steps,mk,stage,GOLD,IV,EU,DK}}})();
