@@ -224,6 +224,9 @@ body.conn main{max-width:none;padding:0}
 .scn.still .scn-txt{display:block}
 .scn.still .scn-txt p{opacity:1;margin-bottom:14px}
 .scn.still .scn-skip,.scn.still .scn-prog{display:none}
-@media(max-width:600px){.scn-note{top:auto;bottom:6px;right:auto;left:20px}.scn .scn-skip{bottom:36px}.scn-cap{padding-bottom:44px}}
+@media(max-width:600px){.scn-note{top:auto;bottom:20px;right:auto;left:20px}.scn .scn-skip{bottom:10px}.scn-cap{padding-bottom:58px}}
 @media print{.scn{display:none}}
 @media(max-width:900px){.scn-pin{height:calc(100vh - 103px);height:calc(100svh - 103px)}.scn.still .scn-pin{height:auto}}
+.scn-svg .scn-sm{font-size:15px}
+.scn-svg .scn-gd{fill:var(--gold)}
+.scn-svg .scn-dk{fill:#16261f}
