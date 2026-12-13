@@ -27,7 +27,7 @@ lastguest:'<path d="M8 40h48l-8 12H16z"/><path d="M32 40V7"/><path class="g" d="
 journal:'<rect x="10" y="9" width="44" height="46" rx="3"/><path d="M18 19h28"/><path class="g" d="M18 28h12M18 36h12M18 44h12"/><rect x="35" y="28" width="11" height="16" rx="1"/>',
 blog:'<path d="M50 7C29 11 18 28 16 50l6-4c4-14 14-26 28-39z"/><path class="g" d="M9 57l8-8M22 46c4-2 8-2 12 0"/>',
 more:'<circle cx="32" cy="32" r="22"/><path class="g" d="M24 32h16M34 26l6 6-6 6"/>'};
-const icon=k=>`<svg class="mic" viewBox="0 0 64 64" aria-hidden="true">${ICON[k]||ICON.more}</svg>`;
+const icon=k=>`<svg class="mic" viewBox="0 0 64 64" aria-hidden="true">${(ICON[k]||ICON.more).replace(/<(\w+) /g,'<$1 pathLength="1" ')}</svg>`;
 /* draw an icon onto a canvas, so the dots can take its shape */
 function drawIcon(g,k,r){const src=ICON[k]||ICON.more,s=Math.min(r.w,r.h)/64;g.save();g.translate(r.x+(r.w-64*s)/2,r.y+(r.h-64*s)/2);g.scale(s,s);g.lineWidth=3.4;g.lineCap=g.lineJoin='round';
  for(const m of src.matchAll(/<(\w+)([^>]*)\/>/g)){const a={};for(const t of m[2].matchAll(/([\w-]+)="([^"]*)"/g))a[t[1]]=t[2];const n=v=>+a[v]||0,p=new Path2D();
@@ -73,10 +73,10 @@ const SHAPES={
 /* ---------- the field ---------- */
 /* opt.fixed: full-screen canvas; opt.region(w,h,mob) gives the box shapes are drawn in; opt.count(w,h) gives the number of dots */
 function Field(cv,opt={}){
- const ctx=cv.getContext('2d');let w=0,h=0,dpr=1,mob=false,N=0,X,Y,VX,VY,TX,TY,QX,QY,DL,SD,FL,FT,shapes={},meta={},cur=null,T=0,last=0,mx=-1e4,my=-1e4,fade=1,fadeT=1,oy=0,spike=-1;
+ const ctx=cv.getContext('2d');let w=0,h=0,dpr=1,mob=false,N=0,X,Y,VX,VY,TX,TY,QX,QY,DL,SD,FL,FT,shapes={},meta={},cur=null,T=0,last=0,mx=-1e4,my=-1e4,fade=1,fadeT=1,oy=0,spike=-1,sc=0,dtL=.016;
  const spr=['rgba(135,155,136,.85)','rgba(35,59,50,.9)','rgba(166,138,70,1)'].map(c=>{const s=document.createElement('canvas');s.width=s.height=16;const g=s.getContext('2d');g.fillStyle=c;g.beginPath();g.arc(8,8,7,0,7);g.fill();return s});
  const region=()=>opt.region?opt.region(w,h,mob):{x:w*.06,y:h*.06,w:w*.88,h:h*.88};
- function sample(key){const s=mob?.5:.5,c=document.createElement('canvas');c.width=Math.ceil(w*s);c.height=Math.ceil(h*s);const g=c.getContext('2d');g.scale(s,s);g.fillStyle=g.strokeStyle='#000';
+ function sample(key){const s=key==='name'?.5:.4,c=document.createElement('canvas');c.width=Math.ceil(w*s);c.height=Math.ceil(h*s);const g=c.getContext('2d');g.scale(s,s);g.fillStyle=g.strokeStyle='#000';
   const r=key==='name'?{x:0,y:0,w,h}:region();let m=null;if(key.startsWith('icon:'))drawIcon(g,key.slice(5),r);else m=SHAPES[key](g,r);meta[key]={...(m||{}),box:r};
   const d=g.getImageData(0,0,c.width,c.height).data,pts=[];for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>120)pts.push(x/s,y/s);
   const out=new Float32Array(N*2),n=pts.length/2;if(!n)return out;const idx=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[idx[i],idx[j]]=[idx[j],idx[i]]}
@@ -84,29 +84,30 @@ function Field(cv,opt={}){
  function build(){dpr=Math.min(devicePixelRatio||1,2);w=opt.fixed?innerWidth:cv.clientWidth;h=opt.fixed?innerHeight:cv.clientHeight;if(!w||!h)return;cv.width=w*dpr;cv.height=h*dpr;mob=innerWidth<760;
   const n2=opt.count?opt.count(w,h,mob):(mob?1500:3200);if(n2!==N){N=n2;X=new Float32Array(N);Y=new Float32Array(N);VX=new Float32Array(N);VY=new Float32Array(N);TX=new Float32Array(N);TY=new Float32Array(N);QX=new Float32Array(N);QY=new Float32Array(N);DL=new Float32Array(N).fill(-1);SD=new Float32Array(N);FL=new Float32Array(N);FT=new Float32Array(N);
    for(let i=0;i<N;i++){X[i]=w/2+(Math.random()-.5)*w*.6;Y[i]=h/2+(Math.random()-.5)*h*.6;SD[i]=Math.random()}}
-  shapes={};const keep=cur;cur=null;if(keep)set(keep,true)}
+  shapes={};meta={};(opt.keys||[]).forEach(get);const keep=cur;cur=null;if(keep)set(keep,true)}
  function get(k){if(!shapes[k])shapes[k]=sample(k);return shapes[k]}
  /* change shape: every dot gets a short random delay, so the morph flows instead of jumping all at once */
  function set(k,now){if(k==='none'){fadeT=0;return}fadeT=1;if(!N||k===cur)return;const first=cur===null;cur=k;const s=get(k);
-  for(let i=0;i<N;i++){QX[i]=s[i*2];QY[i]=s[i*2+1];DL[i]=(first||now||still)?0:T+SD[i]*.55+((X[i]/w)||0)*.15}
+  for(let i=0;i<N;i++){QX[i]=s[i*2];QY[i]=s[i*2+1];DL[i]=(first||now||still)?0:T+SD[i]*.16+((X[i]/w)||0)*.06}
   if(still)for(let i=0;i<N;i++){X[i]=TX[i]=QX[i];Y[i]=TY[i]=QY[i];DL[i]=-1}}
- function step(){const t=performance.now()/1000;let dt=last?t-last:.016;last=t;dt=Math.min(dt,1/30);T+=dt;if(still)return;
-  const K=30,damp=Math.exp(-9*dt),rr=mob?60:95,m=cur&&meta[cur],eye=m&&m.eye,px=mx,py=my-oy;
+ function step(){const t=performance.now()/1000;let dt=last?t-last:.016;last=t;dt=Math.min(dt,1/30);dtL=dt;T+=dt;if(still)return;
+  const K=150,damp=Math.exp(-21*dt),rr=mob?60:95,m=cur&&meta[cur],eye=m&&m.eye,px=mx,py=my-oy;
   let ex=0,ey=0;if(eye&&mx>-1e3){const dx=px-eye.x,dy=py-eye.y,d=Math.hypot(dx,dy)||1,k=Math.min(eye.r*.45,d*.08);ex=dx/d*k;ey=dy/d*k}
   for(let i=0;i<N;i++){if(DL[i]>=0&&T>=DL[i]){TX[i]=QX[i];TY[i]=QY[i];DL[i]=-1}
    const s=SD[i];let tx=TX[i]+Math.sin(T*(.35+s*.5)+s*40)*1.1,ty=TY[i]+Math.cos(T*(.3+s*.45)+s*30)*1.1;
    if(eye&&Math.hypot(TX[i]-eye.x,TY[i]-eye.y)<eye.r){tx+=ex;ty+=ey}
    VX[i]=(VX[i]+(tx-X[i])*K*dt)*damp;VY[i]=(VY[i]+(ty-Y[i])*K*dt)*damp;
-   if(!eye){const dx=X[i]-px,dy=Y[i]-py,dd=dx*dx+dy*dy;if(dd<rr*rr){const d=Math.sqrt(dd)+.01,f=(1-d/rr);VX[i]+=dx/d*f*f*1400*dt;VY[i]+=dy/d*f*f*1400*dt;FT[i]=Math.max(FT[i],f)}}
-   X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt;FL[i]+=(FT[i]-FL[i])*Math.min(1,dt*8);FT[i]*=Math.exp(-dt*2.2)}
+   if(!eye){const dx=X[i]-px,dy=Y[i]-py,dd=dx*dx+dy*dy;if(dd<rr*rr){const d=Math.sqrt(dd)+.01,f=(1-d/rr);VX[i]+=dx/d*f*f*2600*dt;VY[i]+=dy/d*f*f*2600*dt;FT[i]=Math.max(FT[i],f)}}
+   X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt;FL[i]+=(FT[i]-FL[i])*Math.min(1,dt*10);FT[i]*=Math.exp(-dt*2.6)}
   for(let j=0;j<(mob?1:2);j++)FT[Math.random()*N|0]=1}
- function draw(){if(!N)return;fade+=(fadeT-fade)*(still?1:.07);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);if(fade<=.01)return;ctx.translate(0,oy);
-  const box=meta.neuron&&meta.neuron.box;ctx.globalAlpha=fade;
-  for(let i=0;i<N;i++){const lv=SD[i]<.08?2:SD[i]<.55?1:0,sz=1.8+SD[i]*1.4;ctx.drawImage(spr[lv],X[i]-sz/2,Y[i]-sz/2,sz,sz)}
+ function draw(){if(!N)return;fade+=(fadeT-fade)*(still?1:1-Math.exp(-dtL*9));ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);if(fade<=.01)return;ctx.translate(0,oy);
+  const box=meta.neuron&&meta.neuron.box;ctx.globalAlpha=fade*(1-sc*.85);const k=sc*sc*140;
+  for(let i=0;i<N;i++){const lv=SD[i]<.08?2:SD[i]<.55?1:0,sz=1.8+SD[i]*1.4,a=SD[i]*40,x=X[i]+(k?Math.cos(a)*k*(.4+SD[i]):0),y=Y[i]+(k?Math.sin(a)*k*(.4+SD[i])-k*.6:0);ctx.drawImage(spr[lv],x-sz/2,y-sz/2,sz,sz)}
+  if(sc>.5){ctx.globalAlpha=1;return}
   for(let i=0;i<N;i++){let a=FL[i];if(spike>=0&&cur==='neuron'&&box){const u=(X[i]-box.x)/box.w-spike;if(u>-.07&&u<.02)a=Math.max(a,1-Math.abs(u+.025)/.05)}
    if(a>.04){const sz=1.5+SD[i]*1.3+a*2.6;ctx.globalAlpha=fade*Math.min(1,a);ctx.drawImage(spr[2],X[i]-sz/2,Y[i]-sz/2,sz,sz)}}
   ctx.globalAlpha=1}
- return{build,set,step,draw,ptr(x,y){mx=x;my=y},offset(v){oy=v},spike(v){spike=v},region,get cur(){return cur},get mob(){return mob}}}
+ return{build,set,step,draw,ptr(x,y){mx=x;my=y},offset(v){oy=v},spike(v){spike=v},scatter(v){sc=v},region,get cur(){return cur},get mob(){return mob}}}
 
 /* ---------- reveal a heading word by word ---------- */
 function words(el){const t=el.textContent.trim().split(/\s+/);el.textContent='';t.forEach((w,i)=>{const o=document.createElement('span'),n=document.createElement('span');o.className='mw';o.style.setProperty('--d',i*45+'ms');n.textContent=w;o.appendChild(n);el.appendChild(o);if(i<t.length-1)el.appendChild(document.createTextNode(' '))})}
@@ -119,6 +120,16 @@ function Hud(parent){const el=document.createElement('div');el.innerHTML='<div c
   g.clearRect(0,0,180,34);g.strokeStyle='#8a7747';g.lineWidth=1.4;g.lineJoin='round';g.beginPath();buf.forEach((v,i)=>i?g.lineTo(i,v):g.moveTo(i,v));g.stroke();
   const b=f<13?`α ${f.toFixed(0)} Hz · resting`:f<30?`β ${f.toFixed(0)} Hz · focused`:`γ ${f.toFixed(0)} Hz · busy`;if(lab.textContent!==b)lab.textContent=b},remove(){el.remove()}}}
 
+/* ---------- scroll animations shared by every page ---------- */
+/* Elements fade and rise in a staggered wave as they enter, icons draw their lines, h3 titles rise word by word,
+   timelines and charts grow, and the "Connected to" lines draw themselves. */
+function reveal(root){if(still){root.querySelectorAll('.mic,.sv,.rv,.wv').forEach(e=>e.classList.add('in'));return()=>{}}
+ root.querySelectorAll('h3:not(.mw-done)').forEach(h=>{if(h.closest('.mcard,.mst,.pl-tip,#cpanel,summary'))return;words(h);h.classList.add('wv','mw-done')});
+ root.querySelectorAll('.list,.mlist,.mtrack,.chips,.mstats,.fcs').forEach(l=>[...l.children].forEach((c,i)=>{c.style.setProperty('--k',Math.min(i,8));c.classList.add('sv')}));
+ root.querySelectorAll('.mvm,.mstroop,.mdrm,.mquiz,.mnet,.web,details,.cs,.hef,figure,.entry').forEach(e=>e.classList.add('sv'));
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
+ root.querySelectorAll('.mic,.sv,.wv').forEach(e=>io.observe(e));return()=>io.disconnect()}
+
 /* ---------- every other page: a header with a dot graphic beside the title ---------- */
 function page(root,shape,kicker){const h2=root.querySelector('h2');if(!h2)return()=>{};
  const lede=h2.nextElementSibling&&h2.nextElementSibling.classList.contains('lede')?h2.nextElementSibling:null;
@@ -126,11 +137,14 @@ function page(root,shape,kicker){const h2=root.querySelector('h2');if(!h2)return
  hero.querySelector('.mk').textContent=kicker;h2.replaceWith(hero);const tx=hero.querySelector('.ptext');tx.appendChild(h2);if(lede)tx.appendChild(lede);words(h2);
  const pre=hero.previousElementSibling;if(pre&&pre.classList.contains('gold')&&pre.classList.contains('mono'))pre.remove();
  requestAnimationFrame(()=>h2.classList.add('in'));
- const cv=hero.querySelector('canvas'),F=Field(cv,{count:(w,h,m)=>m?900:1500,region:(w,h)=>({x:w*.08,y:h*.08,w:w*.84,h:h*.84})}),H=Hud(document.body);let alive=1,vis=1,raf=0;
+ const cv=hero.querySelector('canvas'),F=Field(cv,{keys:[shape],count:(w,h,m)=>m?900:1500,region:(w,h)=>({x:w*.08,y:h*.08,w:w*.84,h:h*.84})}),H=Hud(document.body),unrev=reveal(root);let alive=1,vis=1,raf=0;
  F.build();F.set(shape);const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting});io.observe(cv);
  const mv=e=>{const r=cv.getBoundingClientRect();F.ptr(e.clientX-r.left,e.clientY-r.top)};addEventListener('pointermove',mv,{passive:true});
  const rs=()=>F.build();addEventListener('resize',rs);if(document.fonts)document.fonts.ready.then(()=>alive&&F.build());
- (function loop(){if(!alive)return;H.frame();if(vis){F.step();F.draw()}raf=requestAnimationFrame(loop)})();
- return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();H.remove();removeEventListener('pointermove',mv);removeEventListener('resize',rs)}}
+ (function loop(){if(!alive)return;H.frame();
+  /* as the header scrolls away, its dots drift apart and the title eases up slower than the page */
+  const r=hero.getBoundingClientRect(),p=Math.min(1,Math.max(0,(56-r.top)/Math.max(1,r.height)));F.scatter(still?0:p);if(!still)tx.style.transform=`translate3d(0,${(p*r.height*.22).toFixed(1)}px,0)`,tx.style.opacity=(1-p*.7).toFixed(3);
+  if(vis){F.step();F.draw()}raf=requestAnimationFrame(loop)})();
+ return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();H.remove();unrev();removeEventListener('pointermove',mv);removeEventListener('resize',rs)}}
 
-return{Field,SHAPES,ICON,icon,words,Hud,page,still}})();
+return{Field,SHAPES,ICON,icon,words,Hud,page,reveal,still}})();

@@ -126,7 +126,7 @@ function html(){
 /* ---------- mount ---------- */
 function mount(app){
  document.body.classList.add('mind');app.innerHTML=`<div class="mroot">${html()}</div>`;const root=app.firstElementChild,q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
- const F=Dots.Field(q('.mfield'),{fixed:true,region:(w,h,mob)=>mob?{x:w*.08,y:h*.1,w:w*.84,h:h*.3}:{x:w*.54,y:h*.16,w:Math.min(w*.35,620),h:h*.7}}),HUD=Dots.Hud(root);F.build();let raf=0,alive=1,lastY=scrollY,vel=0,netStop=()=>{};
+ const F=Dots.Field(q('.mfield'),{fixed:true,keys:['name','neuron','kanizsa','eye','brain','letters','question'],region:(w,h,mob)=>mob?{x:w*.08,y:h*.1,w:w*.84,h:h*.3}:{x:w*.54,y:h*.16,w:Math.min(w*.35,620),h:h*.7}}),HUD=Dots.Hud(root);F.build();let raf=0,alive=1,lastY=scrollY,vel=0,netStop=()=>{};
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alive&&F.build());
  const onRs=()=>{F.build();sizeHS();sizeQS()};addEventListener('resize',onRs);
  const onPm=e=>F.ptr(e.clientX,e.clientY),onPl=()=>F.ptr(-999,-999);addEventListener('pointermove',onPm,{passive:true});document.addEventListener('pointerleave',onPl);
@@ -138,7 +138,7 @@ function mount(app){
  qa('h2,.mdrm,[data-n],.scr').forEach(e=>still?e.classList.add('in'):io.observe(e));if(still)qa('.scr').forEach(e=>e.textContent=e.dataset.t);
  function unjumble(el){const tgt=el.dataset.t;let k=0;const it=setInterval(()=>{k++;const fixed=Math.floor(tgt.length*k/14);el.textContent=tgt.slice(0,fixed)+scramble(tgt.slice(fixed));if(k>=14||!alive){clearInterval(it);el.textContent=tgt}},70)}
  /* sideways research track (wide screens); a swipeable row on phones */
- const hs=q('.mhs'),track=q('.mtrack');let hsMax=0;
+ const hs=q('.mhs'),track=q('.mtrack'),cards=qa('.mtrack .mcard');let hsMax=0;
  function sizeHS(){if(still||innerWidth<760){hs.style.height='';hsMax=0;track.style.transform='';return}hsMax=Math.max(0,track.scrollWidth-innerWidth+64);hs.style.height=(hsMax+innerHeight)+'px'}sizeHS();
  const mqs=q('.mqs');function sizeQS(){mqs.style.height=still?'':`${(Q.length+1)*(innerWidth<760?55:62)}vh`}sizeQS();
  /* stroop */
@@ -173,7 +173,9 @@ function mount(app){
   let sp;if(mob){const f=sense.querySelector('.mfig').getBoundingClientRect();sp=cl((H*.5-f.top)/(H*.42))}else sp=prog01(sense);
   const[v,lab]=vm(sp);vmB.textContent=`${v<0?'−':'+'}${Math.abs(Math.round(v))} mV`;vmS.textContent=lab;sense.classList.toggle('fire',v>-20);
   vmP.setAttribute('d',vmPath.split('L').slice(0,Math.round(sp*100)+1).join('L'));F.spike(sp>.3&&sp<.95?(sp-.3)/.6*1.06:-1);
-  if(hsMax){const r=hs.getBoundingClientRect(),p=cl(-r.top/(r.height-H));track.style.transform=`translate3d(${-p*hsMax}px,0,0)`}
+  if(hsMax){const r=hs.getBoundingClientRect(),p=cl(-r.top/(r.height-H));track.style.transform=`translate3d(${-p*hsMax}px,0,0)`;
+   /* cards near the middle of the screen come forward, cards at the edges sit back */
+   if(r.top<H&&r.bottom>0)cards.forEach(c=>{const b=c.getBoundingClientRect(),d=Math.min(1,Math.abs(b.left+b.width/2-innerWidth/2)/(innerWidth*.6));c.style.transform=`scale(${(1-d*.08).toFixed(3)})`;c.style.opacity=(1-d*.35).toFixed(3)})}
   if(!still){const p=prog01(mqs),qi=Math.min(Q.length-1,Math.floor(p*Q.length*1.02));if(qi!==lastQ){lastQ=qi;mq.forEach((e,i)=>{e.classList.toggle('on',i===qi);e.classList.toggle('past',i<qi)});mqd.forEach((e,i)=>e.classList.toggle('on',i<=qi));mqn.textContent=pad(qi+1)}}
   HUD.frame();
   F.step();F.draw()}
@@ -181,5 +183,6 @@ function mount(app){
  else(function loop(){if(!alive)return;frame();raf=requestAnimationFrame(loop)})();
  rail.forEach(a=>a.onclick=e=>{e.preventDefault();const t=q(a.getAttribute('href'));t&&t.scrollIntoView({behavior:still?'auto':'smooth'})});
  q('.mdown').onclick=e=>{e.preventDefault();q('#m-sensation').scrollIntoView({behavior:still?'auto':'smooth'})};
- return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();netStop();removeEventListener('resize',onRs);removeEventListener('pointermove',onPm);document.removeEventListener('pointerleave',onPl);removeEventListener('keydown',onKey);HUD.remove();unStill&&unStill();document.body.classList.remove('mind')}}
+ const unrev=Dots.reveal(root);
+ return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();unrev();netStop();removeEventListener('resize',onRs);removeEventListener('pointermove',onPm);document.removeEventListener('pointerleave',onPl);removeEventListener('keydown',onKey);HUD.remove();unStill&&unStill();document.body.classList.remove('mind')}}
 return{mount}})();

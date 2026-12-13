@@ -55,7 +55,7 @@ input[type=search]{width:100%;padding:14px 16px;border:1px solid var(--euc);bord
 .note{border-left:2px solid var(--gold);padding:4px 0 4px 14px;font-size:15px}
 footer{text-align:center;padding:30px 20px;color:#4a6355;font-size:13px}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-.fade{animation:f .5s ease both}@keyframes f{from{opacity:0;transform:translateY(8px)}}
+.fade{animation:f .45s cubic-bezier(.2,.8,.2,1) both}@keyframes f{from{opacity:0;transform:translateY(14px)}}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ---- interaction layer ---- */
 .fogA,.fogB,body::before{position:fixed;pointer-events:none;z-index:-1}
@@ -76,7 +76,7 @@ body[data-sec=questions]{--b1:#DCE3D9;--b2:#7F947F;--g1:rgba(35,59,50,.22)}
 #cr span{position:absolute;inset:0;display:grid;place-items:center;font:10px var(--mono);text-transform:uppercase;letter-spacing:.08em;text-align:center;opacity:0;transition:opacity .2s}
 #cr.big span{opacity:1}
 body:not(.cur) #cd,body:not(.cur) #cr{display:none}
-#veil{position:fixed;inset:0;z-index:50;background:linear-gradient(120deg,var(--fog),var(--ivory));opacity:0;pointer-events:none;transition:opacity .32s}
+#veil{position:fixed;inset:0;z-index:50;background:linear-gradient(120deg,var(--fog),var(--ivory));opacity:0;pointer-events:none;transition:opacity .17s ease}
 #veil.on{opacity:1;pointer-events:all}
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
