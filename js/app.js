@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s),app=$('#app');
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byId=id=>P.find(p=>p.id===id);
-const rows=l=>`<div class="list">${l.map(p=>`<a class="row rv" data-cur="Open" data-pv="${esc(p.meta.join(' · '))}" href="#/p/${p.id}"><span class="mono gold">${S[p.s].n.replace('The ','')}</span><div><b>${p.t}</b><p>${p.d}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div>`;
+const rows=l=>`<div class="list">${l.map(p=>`<a class="row rv" data-cur="Open" data-pv="${esc(p.meta.join(' · '))}" href="#/p/${p.id}"><span class="rlab">${Dots.icon(p.id)}<span class="mono gold">${S[p.s].n.replace('The ','')}</span></span><div><b>${p.t}</b><p>${p.d}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div>`;
 let stop=()=>{};
 function route(){stop();stop=()=>{};document.body.classList.remove('home','conn');const h=location.hash.slice(2).split('/');window.scrollTo(0,0);$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  const[a,b]=h;let v='';
@@ -18,7 +18,11 @@ function route(){stop();stop=()=>{};document.body.classList.remove('home','conn'
  else if(a==='blog')v=b?postPage(b):blogList();
  else if(a==='about')v=about();
  else return home();
- app.innerHTML=`<div class="fade">${v}</div>`;if(a==='search')search();if(a==='map')map();if(a==='notes')flipCards();const al=$('#all');if(al)al.onclick=()=>{const d=[...app.querySelectorAll('details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);al.textContent=o?'Collapse all':'Expand all'};document.title=(a==='p'&&byId(b)?byId(b).t+' · ':a==='blog'&&b&&BLOG.find(x=>x.id===b)?BLOG.find(x=>x.id===b).t+' · ':'')+'Shreeya Kurapati'}
+ app.innerHTML=`<div class="fade">${v}</div>`;const look=PAGE(a,b);if(look)stop=Dots.page(app.firstElementChild,look[0],look[1]);if(a==='search')search();if(a==='map')map();if(a==='notes')flipCards();const al=$('#all');if(al)al.onclick=()=>{const d=[...app.querySelectorAll('details')],o=d.some(x=>!x.open);d.forEach(x=>x.open=o);al.textContent=o?'Collapse all':'Expand all'};document.title=(a==='p'&&byId(b)?byId(b).t+' · ':a==='blog'&&b&&BLOG.find(x=>x.id===b)?BLOG.find(x=>x.id===b).t+' · ':'')+'Shreeya Kurapati'}
+/* the dot graphic and small label shown at the top of each page */
+function PAGE(a,b){const SH={research:'kanizsa',community:'eye',projects:'brain',writing:'letters',questions:'question'};
+ if(a==='s')return[SH[b]||'brain',S[b].n];if(a==='p'){const p=byId(b);return['icon:'+p.id,S[p.s].n+' · project']}
+ return{index:['brain','Everything'],search:['eye','Search'],map:['neuron','Topic map'],resume:['letters','Resume'],notes:['question','Lab notebook'],blog:['icon:blog','Blog'],about:['neuron','About']}[a]||null}
 function obs(){return `<h3>Questions I’m working on</h3><div class="list">${Q.map((q,i)=>`<div class="row rv" style="grid-template-columns:50px 1fr"><span class="mono gold">${String(i+1).padStart(2,'0')}</span><b style="font-weight:400">${q}</b></div>`).join('')}</div><p style="margin-top:20px"><a class="chip" href="#/map">Open the topic map →</a></p><h3>Ideas I haven’t tried yet</h3><div class="list">${IDEAS.map((q,i)=>`<div class="row rv" style="grid-template-columns:50px 1fr"><span class="mono gold">${String(i+1).padStart(2,'0')}</span><span>${q}</span></div>`).join('')}</div>`}
 function page(p){const e=Object.entries(p.sec).filter(x=>x[1]);let i=0;
  const body=`<p style="margin-top:26px"><button class="chip" id="all">Expand all</button></p>`+e.map(([k,v])=>`<details class="rv"${i==0?' open':''}><summary><span class="mono">${String(++i).padStart(2,'0')}</span><h3>${k}</h3></summary><div class="dbody">${v?`<p>${v}</p>`:`<div class="ph">${PH}</div>`}</div></details>`).join('');

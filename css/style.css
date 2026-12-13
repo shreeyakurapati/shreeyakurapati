@@ -187,7 +187,7 @@ body.conn footer,body.conn #dots{display:none}
 body.conn main{max-width:none;padding:0}
 #cstage{position:fixed;left:0;right:0;top:56px;bottom:0;z-index:1}
 #cc{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.cgl{position:absolute;left:16px;bottom:16px;max-width:300px;font-size:12.5px;background:rgba(243,241,232,.92);border:1px solid var(--gray);border-radius:12px;padding:10px 14px;color:#3d5448}
+.cgl{position:absolute;left:16px;bottom:16px;max-width:360px;font-size:12.5px;background:rgba(243,241,232,.92);border:1px solid var(--gray);border-radius:12px;padding:10px 14px;color:#3d5448}
 .cgl .k{display:inline-flex;align-items:center;gap:5px;margin:0 10px 4px 0;font:11px var(--mono);text-transform:uppercase;letter-spacing:.05em}
 .cgl i{width:10px;height:10px;border-radius:50%;border:1px solid var(--forest);display:inline-block}
 .cgl p{margin-top:4px;line-height:1.5}
