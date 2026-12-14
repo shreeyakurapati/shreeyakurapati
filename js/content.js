@@ -74,8 +74,8 @@ const P=[
  'The approach':'Student-led workshops built on research rather than productivity trends: about 10 to 15 minutes of explanation, followed by 20 to 30 minutes of activities. Students from 8th grade up can join, and high schoolers lead.',
  'How it is organized':'Small teams handle social media, content, events, and retention, and the group coordinates on Discord. Right now they are building the content, an outreach list, and the website.',
  'My role':'I started ForREST and run it as my Gold Award project, working with a team of student leads.'}},
-{id:'synapse',s:'community',t:'Synapse Sisters',d:'A student-led neuroscience club for girls.',tags:['neuroscience','community','learning science'],rel:['forrest','retina','sra','igem','rubberduck'],
- meta:['Founder','Weekly meetings'],tl:[['Sep 2026','First guest speaker']],
+{id:'synapse',s:'community',t:'Synapse Sisters',d:'A student-led neuroscience club for girls that I founded. We have about 7 members and have hosted a neuropsychiatrist from the UK.',tags:['neuroscience','community','learning science'],rel:['forrest','retina','sra','igem','rubberduck'],
+ meta:['Founder','About 7 members','Weekly meetings'],tl:[['Sep 2026','First guest speaker: a neuropsychiatrist from the UK']],
  link:['Club website','https://synapse-sisters.lovable.app/'],
  sec:{
  'What it is':'A student-led neuroscience club for girls exploring the brain, psychology, and STEM through weekly discussions, guest speakers, and collaborative projects.',

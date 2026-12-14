@@ -104,7 +104,7 @@ a.mrow:hover{background:var(--card);padding-left:16px}a.mrow:hover b{text-decora
 .mdrm ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px 18px;font:400 23px var(--serif);color:var(--forest)}
 .mdrm li{opacity:0;transform:translateY(8px);transition:opacity .7s var(--d),transform .7s var(--d)}
 .mdrm.in li{opacity:1;transform:none}
-.mstats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 6px}
+.mstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:18px 0 6px}
 .mstats div{border-top:2px solid var(--gold);padding-top:12px}
 .mstats b{display:block;font:400 clamp(46px,5vw,68px)/1 var(--serif);color:var(--forest);font-variant-numeric:tabular-nums}
 .mstats span{font-size:14px;color:var(--dim)}

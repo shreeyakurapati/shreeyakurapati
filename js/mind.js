@@ -71,8 +71,8 @@ function html(){
   <p class="mlede rv">When you remember something, your brain rebuilds it from pieces, and sometimes it adds things that were never there. Read the words below once. I’ll ask you about them later.</p>
   <div class="mdrm"><p class="mono">Remember these words</p><ul>${DRM.map((w,i)=>`<li style="--d:${i*110}ms">${w}</li>`).join('')}</ul></div>
   <h3>Things I’ve built and started</h3>
-  <div class="mstats"><div><b data-n="25">0</b><span>active builders in AI4Makers</span></div><div><b data-n="19">0</b><span>projects started</span></div><div><b data-n="6">0</b><span>to 12th graders take part</span></div></div>
-  <div class="mlist">${B.map(p=>row(p)).join('')}</div>
+  <div class="mstats"><div><b data-n="25">0</b><span>active builders in AI4Makers</span></div><div><b data-n="19">0</b><span>AI4Makers projects started</span></div><div><b data-n="7">0</b><span>members in Synapse Sisters</span></div><div><b data-n="1">0</b><span>neuropsychiatrist from the UK hosted by Synapse Sisters</span></div></div>
+  <div class="mlist">${[...B,P.find(p=>p.id==='synapse')].filter(Boolean).map(p=>row(p.id==='synapse'?{...p,k:'Founder · community'}:p)).join('')}</div>
  </div>
 </section>
 
