@@ -34,7 +34,7 @@ const P=[
 {id:'igem',s:'research',t:'iGEM synthetic biology',d:'A synthetic biology competition with the KhanLab-BayArea team. Gold medals in 2025 and 2026, and team lead for 2027.',tags:['synthetic biology','biology','wiki'],rel:['rbc','synapse','bbay'],
  meta:['Gold medal 2025','Best Value Project 2025','Quorum’s Choice 2025','Gold medal 2026','Team lead 2027'],
  tl:[['2025','Gold medal, Best Value Project (GOGEC Best Value Award), Quorum’s Choice, and a Village Award nomination with Rock the Plastics'],['2026','Gold medal with The Cluck is Ticking. Human practices and wiki coding'],['Jan 2027','Planned: middle school workshops at BioCurious in Santa Clara'],['2027','Team lead']],
- link:['Team site','https://sites.google.com/khanlabschool.org/igem/home'],
+ link:[['2026 team wiki','https://2026.igem.wiki/khanlab-bayarea/'],['Team site','https://sites.google.com/khanlabschool.org/igem/home']],
  sec:{
  'Overview':'iGEM is an international synthetic biology competition. Our team, KhanLab-BayArea, is based at Khan Lab School and also takes students from other schools. Each year the team picks a problem, designs a solution with engineered biology, and presents it at the competition.',
  '2025: Rock the Plastics':'The project used curli fibers made by bacteria to trap microplastics, then grew a mineral material around them so the plastic stays contained. At the Global Open Genetic Engineering Competition (GOGEC) the team earned a gold medal, the Best Value Project award, Quorum’s Choice, and a Village Award nomination.',
@@ -69,6 +69,7 @@ const P=[
  'My role':'Intern.'}},
 {id:'forrest',s:'community',t:'ForREST',d:'A student-led workshop group that teaches how stress, memory, and studying work. It is my Girl Scouts Gold Award project.',tags:['learning science','stress','community'],rel:['synapse','service','bbay','rubberduck'],
  meta:['Founder','Gold Award project','In development'],tl:[],
+ link:['ForREST website','https://www.growwforrest.org'],
  sec:{
  'The problem':'Many students go through high school under heavy academic pressure without ever learning how stress, memory, cognitive load, and studying actually work. ForREST focuses on the move from 8th to 9th grade and on the high-pressure school culture of the Bay Area.',
  'The approach':'Student-led workshops built on research rather than productivity trends: about 10 to 15 minutes of explanation, followed by 20 to 30 minutes of activities. Students from 8th grade up can join, and high schoolers lead.',
@@ -76,7 +77,7 @@ const P=[
  'My role':'I started ForREST and run it as my Gold Award project, working with a team of student leads.'}},
 {id:'synapse',s:'community',t:'Synapse Sisters',d:'A student-led neuroscience club for girls that I founded. We have about 7 members and have hosted a neuropsychiatrist from the UK.',tags:['neuroscience','community','learning science'],rel:['forrest','retina','sra','igem','rubberduck'],
  meta:['Founder','About 7 members','Weekly meetings'],tl:[['Sep 2026','First guest speaker: a neuropsychiatrist from the UK']],
- link:['Club website','https://synapse-sisters.lovable.app/'],
+ link:['Club website','https://synapse-sisters.vercel.app'],
  sec:{
  'What it is':'A student-led neuroscience club for girls exploring the brain, psychology, and STEM through weekly discussions, guest speakers, and collaborative projects.',
  'What we do':'Each week we pick a topic, such as neuroplasticity, perception and illusions, or memory and learning, and discuss it. Members also work on projects in science communication.',
@@ -130,6 +131,7 @@ const P=[
  'Techniques':'We borrowed Homer’s devices: starting in the middle of the action, epithets such as rosy-fingered Dawn and earth-shaker, extended similes, stories within stories, and gods who shape what mortals do.',
  'Themes':'Xenia (hospitality as a moral test), fate against free will, and gender inequality through Arete and Nausicaa.'}},
 {id:'journal',s:'writing',t:'Khranicle and the KLS literary journal',d:'Managing Editor of the Khranicle and co-founder of the KLS literary journal.',tags:['editing','fiction'],rel:['ceto','rulers','lastguest'],meta:['Managing Editor','Co-founder','First edition: December 2026'],tl:[],
+ link:['Read KLS STEAM, the literary journal','https://kls-steam.vercel.app'],
  sec:{'Khranicle':'I am the Managing Editor.','KLS literary journal':'I co-founded it, and the first edition comes out in December.'}}
 ];
 /* Websites I've made (cards on the homepage and on #/p/websites). url can be a link or a page on this site. */
