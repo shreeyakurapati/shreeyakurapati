@@ -98,6 +98,11 @@ const P=[
  'What I made':'A 30-slide presentation called Digital Scamming Awareness. It covers what a scam is, the most common online scams aimed at seniors and how to avoid them, and what to do if you are scammed. It ends with an activity where the audience decides which of two options is the scam. I also made games and reflection questions built around short videos, handouts, a poster, a feedback form for the audience, and a website.',
  'Results':'I visited five senior homes and put up posters in two. One home agreed to present the material itself every three months, so the talk continues without me.',
  'My role':'I planned, researched, designed, and presented the whole project and logged just over 50 hours of work on it.'}},
+{id:'websites',s:'projects',t:'Websites I’ve made',d:'Sites for the groups I run, for school, and for myself.',tags:['coding','design','community'],rel:['forrest','synapse','journal','igem','ai4m'],
+ meta:['Web design','7 websites'],tl:[],
+ sec:{
+ 'What I make':'Most of my websites are for something I’m already part of. ForREST and Synapse Sisters needed a place where people could learn about them and join, the literary journal needed a home for its first issue, and my Calculus 1 exhibition became a site where you can run the simulations yourself.',
+ 'What I learned from iGEM':'I wrote code for our 2026 iGEM team wiki, which meant learning CSS, HTML, and Bootstrap.'}},
 {id:'ai4m',s:'projects',t:'AI4Makers',d:'A student-led AI development club at Khan Lab School that I co-founded. Students in grades 6 to 12 build their own apps, websites, and games.',tags:['AI','coding','entrepreneurship','community'],rel:['swarm','bbay','vision'],
  meta:['Co-founder','25 active builders','19 projects started','KSN AI Fellowship'],
  tl:[['Fall 2026','Weekly meetings begin, with Replit accounts and credits for students'],['Nov 2026','Selected for the KSN AI Fellowship'],['Dec 2026','Planned: Prototype Fair'],['Mar 2027','Planned: Demo Day'],['Jun 2027','Planned: Buildathon with other schools']],
@@ -127,6 +132,15 @@ const P=[
 {id:'journal',s:'writing',t:'Khranicle and the KLS literary journal',d:'Managing Editor of the Khranicle and co-founder of the KLS literary journal.',tags:['editing','fiction'],rel:['ceto','rulers','lastguest'],meta:['Managing Editor','Co-founder','First edition: December 2026'],tl:[],
  sec:{'Khranicle':'I am the Managing Editor.','KLS literary journal':'I co-founded it, and the first edition comes out in December.'}}
 ];
+/* Websites I've made (cards on the homepage and on #/p/websites). url can be a link or a page on this site. */
+const SITES=[
+{id:'forrest',t:'ForREST',k:'Community',host:'growwforrest.org',url:'https://www.growwforrest.org',d:'Research-backed study skills and stress workshops for students, with simulations, printables, and an interactive model of the brain.'},
+{id:'synapse',t:'Synapse Sisters',k:'Community',host:'synapse-sisters.vercel.app',url:'https://synapse-sisters.vercel.app',d:'My neuroscience club’s site, with a brain map, readings, games, and guest sessions.'},
+{id:'steam',t:'KLS STEAM',k:'School',host:'kls-steam.vercel.app',url:'https://kls-steam.vercel.app',d:'Our student literary journal. The first issue is about dreams, so the homepage is a night sky.'},
+{id:'clock',t:'The Water Clock Project',k:'Calculus 1',host:'water-clock-calc-summative.vercel.app',url:'https://water-clock-calc-summative.vercel.app',d:'Five containers draining in 3D, with the calculus behind how long each one takes.'},
+{id:'igem',t:'iGEM team wiki',k:'Team project',host:'2026.igem.wiki',url:'https://2026.igem.wiki/khanlab-bayarea/',d:'The wiki for our 2026 project, The Cluck is Ticking. I wrote code for it with my team.'},
+{id:'scam',t:'Digital scam awareness',k:'Silver Award',host:'Silver Award project',url:'#/p/silver',d:'A site to go with the talks I gave at senior homes about spotting online scams.'},
+{id:'personal',t:'This website',k:'Personal',host:'shreeyakurapati.github.io',url:'#/about',d:'Where I keep my research, projects, and writing.'}];
 const Q=[
 'From my Summer Research Academies review: to what extent do the computational mechanisms behind AI face recognition mirror the processes behind racial bias in human face recognition?',
 'How do reactive species made by plasma change cell membranes, and can they be measured directly?',

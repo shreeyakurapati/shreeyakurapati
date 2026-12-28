@@ -20,6 +20,7 @@ synapse:'<path d="M4 18h14q10 0 10 12"/><circle cx="26" cy="35" r="7"/><path d="
 service:'<path d="M32 52S11 39 11 24a10.5 10.5 0 0 1 21-3 10.5 10.5 0 0 1 21 3c0 15-21 28-21 28z"/><path class="g" d="M22 26h8l3-6 4 12 3-6h6"/>',
 silver:'<path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z"/><path class="g" d="M23 32l7 7 12-14"/>',
 ai4m:'<rect x="18" y="18" width="28" height="28" rx="4"/><rect class="g" x="26" y="26" width="12" height="12" rx="2"/><path d="M24 10v8M32 10v8M40 10v8M24 46v8M32 46v8M40 46v8M10 24h8M10 32h8M10 40h8M46 24h8M46 32h8M46 40h8"/>',
+websites:'<rect x="6" y="10" width="52" height="44" rx="5"/><path d="M6 21h52"/><circle class="g f" cx="13" cy="15.500" r="1.800"/><circle class="g f" cx="19" cy="15.500" r="1.800"/><path class="g" d="M25 31l-7 7 7 7M39 31l7 7-7 7M35 29l-6 18"/>',
 bbay:'<path d="M8 56h48"/><rect x="12" y="38" width="8" height="18" rx="1"/><rect x="27" y="28" width="8" height="28" rx="1"/><rect x="42" y="18" width="8" height="38" rx="1"/><path class="g" d="M10 30l15-10 10 4 17-14M46 10h6v6"/>',
 rulers:'<path d="M12 48h40l4-28-12 10-12-16-12 16-12-10z"/><path d="M12 55h40"/><circle class="g f" cx="32" cy="34" r="3"/>',
 ceto:'<rect x="9" y="42" width="46" height="10" rx="2"/><rect x="14" y="29" width="38" height="10" rx="2"/><rect x="10" y="16" width="40" height="10" rx="2"/><path class="g" d="M18 16v10M24 42v10M44 29v10"/>',
@@ -125,7 +126,7 @@ function Hud(parent){const el=document.createElement('div');el.innerHTML='<div c
    timelines and charts grow, and the "Connected to" lines draw themselves. */
 function reveal(root){if(still){root.querySelectorAll('.mic,.sv,.rv,.wv').forEach(e=>e.classList.add('in'));return()=>{}}
  root.querySelectorAll('h3:not(.mw-done)').forEach(h=>{if(h.closest('.mcard,.mst,.pl-tip,#cpanel,summary'))return;words(h);h.classList.add('wv','mw-done')});
- root.querySelectorAll('.list,.mlist,.mtrack,.chips,.mstats,.fcs').forEach(l=>[...l.children].forEach((c,i)=>{c.style.setProperty('--k',Math.min(i,8));c.classList.add('sv')}));
+ root.querySelectorAll('.list,.mlist,.sites,.mtrack,.chips,.mstats,.fcs').forEach(l=>[...l.children].forEach((c,i)=>{c.style.setProperty('--k',Math.min(i,8));c.classList.add('sv')}));
  root.querySelectorAll('.mvm,.mstroop,.mdrm,.mquiz,.mnet,.web,details,.cs,.hef,figure,.entry').forEach(e=>e.classList.add('sv'));
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08,rootMargin:'0px 0px -8% 0px'});
  root.querySelectorAll('.mic,.sv,.wv').forEach(e=>io.observe(e));return()=>io.disconnect()}

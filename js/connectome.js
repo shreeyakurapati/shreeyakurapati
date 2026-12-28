@@ -12,8 +12,8 @@ const LOBE={research:'frontal',projects:'parietal',community:'temporal',writing:
 const LNAME={frontal:'Frontal lobe',parietal:'Parietal lobe',temporal:'Temporal lobe',occipital:'Occipital lobe',cerebellum:'Cerebellum'};
 const LSEC={frontal:'Research',parietal:'Projects',temporal:'Community',occipital:'Writing',cerebellum:'Skills'};
 const LPOS={frontal:[250,200],parietal:[640,150],temporal:[520,470],occipital:[850,290],cerebellum:[790,560]};
-const MAJOR=new Set(['rbc','swarm','igem','sra','retina','forrest','synapse','service','silver','ai4m','rubberduck','lastguest']);
-const SKILL=new Set(['coding','image analysis','wiki','editing','entrepreneurship']);
+const MAJOR=new Set(['rbc','swarm','igem','sra','retina','forrest','synapse','service','silver','ai4m','websites','rubberduck','lastguest']);
+const SKILL=new Set(['coding','design','image analysis','wiki','editing','entrepreneurship']);
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
 /* ---- anatomy (in a 1000×700 box) ---- */

@@ -6,7 +6,7 @@
    the text on phones), so it never passes behind text. Chapter text is in html(); project data comes from content.js. */
 const Mind=(()=>{
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const CH=[['signal','Signal'],['sensation','Sensation'],['perception','Perception'],['attention','Attention'],['memory','Memory'],['language','Language'],['prediction','Prediction'],['plasticity','Plasticity']];
+const CH=[['signal','Signal'],['sensation','Sensation'],['impression','First impression'],['perception','Perception'],['attention','Attention'],['memory','Memory'],['language','Language'],['prediction','Prediction'],['plasticity','Plasticity']];
 const DRM=['bed','rest','awake','tired','dream','snooze','blanket','doze','slumber','nap','yawn','drowsy'];
 const pad=i=>String(i).padStart(2,'0');
 const words=t=>t.split(' ').map((w,i)=>`<span class="mw" style="--d:${i*45}ms"><span>${w}</span></span>`).join(' ');
@@ -26,7 +26,7 @@ function html(){
 <section class="mc mhero" id="m-signal" data-shape="name">
  ${chap(0,'Neuroscience, AI, and biology')}
  <h1 class="sr">Shreeya Kurapati</h1>
- <p class="mtag">I do research, run a few student groups, and write.</p>
+ <p class="mtag">I do research, make websites, run a few student groups, and write.</p>
  <div class="mhfoot"><p class="mcap">My name up there is just a bunch of separate dots. You still read it as letters because your brain groups things that are close together. Psychologists call this the <b>law of proximity</b>. ${fine?'Try moving your mouse through it.':'Try touching it.'}</p>
  <a class="mdown" href="#m-sensation" data-cur="Follow"><span class="mono">Scroll down</span><i></i></a></div>
 </section>
@@ -41,9 +41,24 @@ function html(){
  </div></div>
 </section>
 
+<section class="mc msites" id="m-impression">
+ <div class="mintro" data-shape="icon:websites"><div class="mtext">${fig}
+  ${chap(2,'Websites')}
+  <h2>${words('I make websites')}</h2>
+  <p class="mlede rv">In one study, people rated how good a web page looked after seeing it for 50 milliseconds. Their ratings mostly matched the ones people gave after ten times longer (Lindgaard et al., 2006). You can try 50 milliseconds here.</p>
+  ${Sites.flash()}
+ </div></div>
+ <div class="mwrap" data-shape="none">
+  <h3>What I’ve made so far</h3>
+  <p class="mlede rv">${SITES.length} websites for the groups I run, for school, and for myself.</p>
+  ${Sites.grid()}
+  <p><a class="mchip" href="#/p/websites">More about my websites →</a></p>
+ </div>
+</section>
+
 <section class="mc" id="m-perception">
  <div class="mintro" data-shape="kanizsa"><div class="mtext">${fig}
-  ${chap(2,'Research')}
+  ${chap(3,'Research')}
   <h2>${words('Do you see a triangle?')}</h2>
   <p class="mlede rv">Most people see a white triangle in the shape ${innerWidth<760?'above':'next to this'}, but there isn’t one drawn. This is called the Kanizsa triangle. Your brain fills in the missing edges because that’s usually the right guess.</p>
   <p class="mlede rv">I like this illusion because it shows how much of seeing is guessing. Research is kind of like that too: you make a guess and then test whether it holds up.</p>
@@ -57,7 +72,7 @@ function html(){
 
 <section class="mc" id="m-attention" data-shape="eye">
  <div class="mwrap mhalf">${fig}
-  ${chap(3,'Community')}
+  ${chap(4,'Community')}
   <h2>${words('Where my attention goes')}</h2>
   <p class="mlede rv">You can only focus on a small part of what’s in front of you at one time. ${fine?'(The eye follows your mouse, if you want to test it.) ':''}These are the groups I spend most of my time on.</p>
   <div class="mlist">${C.map(p=>row(p)).join('')}${row({h:'#/s/community',k:'Everything',t:'All community work →',d:'Everything I’ve founded, run, or volunteered for.'},'more')}</div>
@@ -66,7 +81,7 @@ function html(){
 
 <section class="mc" id="m-memory" data-shape="brain">
  <div class="mwrap mhalf">${fig}
-  ${chap(4,'Projects')}
+  ${chap(5,'Projects')}
   <h2>${words('Memory fills in gaps')}</h2>
   <p class="mlede rv">When you remember something, your brain rebuilds it from pieces, and sometimes it adds things that were never there. Read the words below once. I’ll ask you about them later.</p>
   <div class="mdrm"><p class="mono">Remember these words</p><ul>${DRM.map((w,i)=>`<li style="--d:${i*110}ms">${w}</li>`).join('')}</ul></div>
@@ -78,7 +93,7 @@ function html(){
 
 <section class="mc" id="m-language" data-shape="letters">
  <div class="mwrap mhalf">${fig}
-  ${chap(5,'Writing')}
+  ${chap(6,'Writing')}
   <h2>${words('Try the Stroop test')}</h2>
   <p class="mlede rv">Click the color of the ink, not the word it spells. It’s harder than it sounds, because your brain reads the word automatically.</p>
   <div class="mstroop" role="group" aria-label="Stroop test">
@@ -95,7 +110,7 @@ function html(){
 
 <section class="mc mpred" id="m-prediction" data-shape="question">
  <div class="mintro"><div class="mtext">${fig}
-  ${chap(6,'Questions')}
+  ${chap(7,'Questions')}
   <h2>${words('Questions I’m still thinking about')}</h2>
   <p class="mlede rv">Your brain is always predicting what will happen next, and it learns the most when it gets something wrong. These are questions where I don’t know the answer yet.</p>
  </div></div>
@@ -115,7 +130,7 @@ function html(){
 
 <section class="mc mwake" id="m-plasticity" data-shape="none">
  <div class="mwrap">
-  ${chap(7,'Explore the site')}
+  ${chap(8,'Explore the site')}
   <h2>${words('Neuroplasticity')}</h2>
   <p class="mlede rv">Connections between neurons get stronger when the neurons fire together, and weaker when they don’t get used. You can try it here. ${fine?'Drag':'Swipe'} across the neurons to fire them. If you fire the same ones in the same order a few times, the connections between them get thicker. The labeled neurons go to each section of my site.</p>
   <div class="mnet" id="plastic"></div>
@@ -126,7 +141,7 @@ function html(){
 /* ---------- mount ---------- */
 function mount(app){
  document.body.classList.add('mind');app.innerHTML=`<div class="mroot">${html()}</div>`;const root=app.firstElementChild,q=s=>root.querySelector(s),qa=s=>[...root.querySelectorAll(s)];
- const F=Dots.Field(q('.mfield'),{fixed:true,keys:['name','neuron','kanizsa','eye','brain','letters','question'],region:(w,h,mob)=>mob?{x:w*.08,y:h*.1,w:w*.84,h:h*.3}:{x:w*.54,y:h*.16,w:Math.min(w*.35,620),h:h*.7}}),HUD=Dots.Hud(root);F.build();let raf=0,alive=1,lastY=scrollY,vel=0,netStop=()=>{};
+ const F=Dots.Field(q('.mfield'),{fixed:true,keys:['name','neuron','icon:websites','kanizsa','eye','brain','letters','question'],region:(w,h,mob)=>mob?{x:w*.08,y:h*.1,w:w*.84,h:h*.3}:{x:w*.54,y:h*.16,w:Math.min(w*.35,620),h:h*.7}}),HUD=Dots.Hud(root);F.build();let raf=0,alive=1,lastY=scrollY,vel=0,netStop=()=>{};
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>alive&&F.build());
  const onRs=()=>{F.build();sizeHS();sizeQS()};addEventListener('resize',onRs);
  const onPm=e=>F.ptr(e.clientX,e.clientY),onPl=()=>F.ptr(-999,-999);addEventListener('pointermove',onPm,{passive:true});document.addEventListener('pointerleave',onPl);
@@ -155,6 +170,7 @@ function mount(app){
  /* false-memory quiz */
  q('.mq-btns').onclick=e=>{const b=e.target.closest('button');if(!b)return;qa('.mq-btns button').forEach(x=>x.classList.toggle('on',x===b));
   q('.mq-out').innerHTML=b.dataset.a==='1'?'<b>It wasn’t on the list!</b> The words were bed, rest, tired, dream, nap, and so on, but never <em>sleep</em>. A lot of people remember seeing it because every other word is related to sleep. This is called the DRM effect (Roediger and McDermott, 1995).':'<b>Correct, it wasn’t on the list.</b> A lot of people think it was, because every other word is related to sleep. This is called the DRM effect (Roediger and McDermott, 1995).'};
+ const flashStop=Sites.mount(root);
  /* the original homepage network */
  if(typeof Plastic!=='undefined')netStop=Plastic.mount(q('#plastic'));
  /* scroll-driven updates */
@@ -184,5 +200,5 @@ function mount(app){
  rail.forEach(a=>a.onclick=e=>{e.preventDefault();const t=q(a.getAttribute('href'));t&&t.scrollIntoView({behavior:still?'auto':'smooth'})});
  q('.mdown').onclick=e=>{e.preventDefault();q('#m-sensation').scrollIntoView({behavior:still?'auto':'smooth'})};
  const unrev=Dots.reveal(root);
- return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();unrev();netStop();removeEventListener('resize',onRs);removeEventListener('pointermove',onPm);document.removeEventListener('pointerleave',onPl);removeEventListener('keydown',onKey);HUD.remove();unStill&&unStill();document.body.classList.remove('mind')}}
+ return()=>{alive=0;cancelAnimationFrame(raf);io.disconnect();unrev();netStop();flashStop();removeEventListener('resize',onRs);removeEventListener('pointermove',onPm);document.removeEventListener('pointerleave',onPl);removeEventListener('keydown',onKey);HUD.remove();unStill&&unStill();document.body.classList.remove('mind')}}
 return{mount}})();
