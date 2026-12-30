@@ -2,7 +2,7 @@
    Plays once per browser session, waits for the page to load, and click or any key skips it. */
 (function(){
   var seen=false;try{seen=sessionStorage.getItem("introSeen")}catch(e){}
-  if(seen)return;
+  if(seen||location.hash!=='#/mind')return; /* only before the Inside a mind page */
   var calm=matchMedia("(prefers-reduced-motion:reduce)").matches,NAME="Shreeya Kurapati";
   var css="#nl{position:fixed;inset:0;z-index:200;background:#F3F1E8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;transition:opacity .7s;cursor:pointer}"+
   "#nl.out{opacity:0;pointer-events:none}#nl svg{width:min(94vw,840px);height:auto;overflow:visible}"+

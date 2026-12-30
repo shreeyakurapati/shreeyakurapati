@@ -68,7 +68,7 @@ body[data-sec=community]{--b1:#F6F2E6;--b2:#D6D8CB;--g1:rgba(220,214,190,.6)}
 body[data-sec=projects]{--b1:#F1F0E4;--b2:#C9CBB0;--g1:rgba(183,164,119,.28)}
 body[data-sec=writing]{--b1:#F6F3EA;--b2:#E4E0D0;--g1:rgba(243,241,232,.7)}
 body[data-sec=questions]{--b1:#DCE3D9;--b2:#7F947F;--g1:rgba(35,59,50,.22)}
-@media(hover:hover) and (pointer:fine){body.cur,body.cur *{cursor:none!important}}
+@media(hover:hover) and (pointer:fine){body.cur:not(.world),body.cur:not(.world) *{cursor:none!important}}
 #cd,#cr{position:fixed;left:0;top:0;pointer-events:none;z-index:99;border-radius:50%}
 #cd{width:6px;height:6px;margin:-3px;background:var(--gold)}
 #cr{width:32px;height:32px;margin:-16px;border:1px solid var(--forest);transition:width .25s,height .25s,margin .25s,background .25s,border-color .25s}
@@ -230,3 +230,8 @@ body.conn main{max-width:none;padding:0}
 .scn-svg .scn-sm{font-size:15px}
 .scn-svg .scn-gd{fill:var(--gold)}
 .scn-svg .scn-dk{fill:#16261f}
+
+/* homepage: 3D bamboo garden */
+body.world{overflow:hidden;background:#0d100b}
+body.world header,body.world footer,body.world #dots,body.world #cd,body.world #cr,body.world #pv,body.world .fogA,body.world .fogB,body.world::before,body.world::after{display:none!important}
+#world{position:fixed;inset:0;z-index:30;background:#0d100b}

@@ -4,9 +4,10 @@ const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const byId=id=>P.find(p=>p.id===id);
 const rows=l=>`<div class="list">${l.map(p=>`<a class="row rv" data-cur="Open" data-pv="${esc(p.meta.join(' · '))}" href="#/p/${p.id}"><span class="rlab">${Dots.icon(p.id)}<span class="mono gold">${S[p.s].n.replace('The ','')}</span></span><div><b>${p.t}</b><p>${p.d}</p></div><span aria-hidden="true">→</span></a>`).join('')}</div>`;
 let stop=()=>{};
-function route(){stop();stop=()=>{};document.body.classList.remove('home','conn');const h=location.hash.slice(2).split('/');window.scrollTo(0,0);$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
+function route(){stop();stop=()=>{};document.body.classList.remove('home','conn','world');const h=location.hash.slice(2).split('/');window.scrollTo(0,0);$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false');
  const[a,b]=h;let v='';
  if(!a)return home();
+ if(a==='mind')return mind();
  if(a==='connectome')return conn();
  if(a==='s'&&S[b]){const p=P.filter(x=>x.s===b);v=`<h2>${S[b].n}</h2><p class="lede">${S[b].d}</p>${b==='questions'?obs():rows(p)}${b==='research'?chart():''}`}
  else if(a==='p'&&byId(b))v=page(byId(b));
@@ -54,7 +55,13 @@ function cmap(){const T={};P.forEach(p=>p.tags.forEach(t=>(T[t]=T[t]||[]).push(p
  return `<h2>Topic map</h2><p class="lede">Topics are linked when they appear in the same project. Tap a topic to see its projects.</p><svg id="cm" class="rv" viewBox="0 0 560 480" role="group" aria-label="Map of topics">${ed.map(([a,b])=>`<path class="me" data-a="${esc(a)}" data-b="${esc(b)}" d="M${pt[a][0]} ${pt[a][1]}Q280 240 ${pt[b][0]} ${pt[b][1]}" fill="none"/>`).join('')}${ks.map(k=>{const[x,y,a]=pt[k],r=Math.cos(a)>0;return `<g class="mn" data-t="${esc(k)}"><circle cx="${x}" cy="${y}" r="7"/><circle cx="${x}" cy="${y}" r="16" fill="transparent"/><text x="${x+(r?12:-12)}" y="${y+4}" text-anchor="${r?'start':'end'}">${esc(k)}</text></g>`}).join('')}</svg><div class="chips" id="mc" style="justify-content:flex-start">${ks.map(k=>`<button class="chip" data-t="${esc(k)}" aria-pressed="false">${esc(k)}</button>`).join('')}</div><div id="mp"></div>`}
 function map(){const svg=$('#cm'),mp=$('#mp');const pick=t=>{const nb=new Set();svg.querySelectorAll('.me').forEach(e=>{const on=e.dataset.a===t||e.dataset.b===t;e.classList.toggle('on',on);if(on){nb.add(e.dataset.a);nb.add(e.dataset.b)}});svg.querySelectorAll('.mn').forEach(g=>{g.classList.toggle('on',g.dataset.t===t);g.classList.toggle('nb',nb.has(g.dataset.t)&&g.dataset.t!==t)});document.querySelectorAll('#mc .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.t===t));mp.innerHTML=`<h3>${esc(t)}</h3>`+rows(P.filter(p=>p.tags.includes(t)));FX.after()};
  svg.onclick=e=>{const g=e.target.closest('.mn');if(g)pick(g.dataset.t)};$('#mc').onclick=e=>{const c=e.target.closest('.chip');if(c)pick(c.dataset.t)}}
-function home(){document.title='Shreeya Kurapati';stop=Mind.mount(app)}
+/* homepage: the 3D bamboo garden (js/world.js, words in js/world-content.js). If a browser can't run it, the scrolling "Inside a mind" page shows instead. */
+let garden;const script=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
+function home(){document.title='Shreeya Kurapati';document.body.classList.add('world');app.innerHTML='<div id="world"></div>';let off=0;stop=()=>{off=1;if(window.World)World.leave()};
+ garden=garden||script('js/world-content.js').then(()=>script('js/world.js'));
+ garden.then(()=>off||World.mount($('#world'))).catch(e=>{console.warn(e);if(!off){document.body.classList.remove('world');mind()}})}
+/* the earlier homepage, still at #/mind */
+function mind(){document.title='Inside a mind · Shreeya Kurapati';stop=Mind.mount(app);FX.after()}
 function conn(){document.body.classList.add('conn');document.title='Connectome · Shreeya Kurapati';app.innerHTML='<div id="cstage"></div>';stop=Conn.mount($('#cstage'))}
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let first=1;
 function render(){route();FX.after();SCENES.mount()}
