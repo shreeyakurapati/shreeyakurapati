@@ -5,16 +5,16 @@ const NAME = 'Shreeya Kurapati';
 const HINT = 'Explore my little world';
 
 const PLACES = {
-  house: { nav: 'Main house', title: 'Hi, I’m Shreeya', sec: 'About me',
-    text: ['I’m a high school sophomore at Khan Lab School in Mountain View. I’m interested in neuroscience, AI, and biology, and I spend most of my time on research, student groups, and writing.',
+  house: { nav: 'Main house', title: 'Hi, I’m Shreeya', sec: 'About me', tab: 'About',
+    text: ['I’m a high school sophomore at Khan Lab School in Mountain View. I’m interested in neuroscience, AI, and biology, and I spend most of my time on research, student groups, and writing. I’m also a youth lead at VT Seva, a global nonprofit.',
       'Why pandas? We both like noodles, we both do kung fu, and we’re both calm and fond of a routine. I’m also playful, curious, and smart, like they are.'],
-    links: [['More about me', '#/about'], ['Resume', '#/resume'], ['Inside a mind', '#/mind']] },
+    links: [['More about me', '#/about'], ['Resume', '#/resume']] },
   bamboo: { nav: 'Bamboo forest', title: 'Things I’m into', sec: 'Interests',
     text: ['Each paper strip tied to the bamboo is one of my interests. Touch one to read it. A few stalks without strips are hiding something.'], links: [['How they all connect', '#/map']] },
-  reading: { nav: 'Reading corner', title: 'Books and learning', sec: 'Books and learning', text: ['Some things I’ve written, edited, or helped publish.'],
-    list: [['The Ruler’s Game', 'My dystopian story about a world ruled by AI', '#/p/rulers'], ['The Last Guest', 'A Homeric poem in iambic pentameter, written with Shanti', '#/p/lastguest'], ['The CETO Conspiracy', 'An anthology my class wrote and published', '#/p/ceto'], ['KLS literary journal', 'Co-founder, and Managing Editor of the Khranicle', '#/p/journal']], links: [['Blog', '#/blog'], ['Lab notebook', '#/notes']] },
+  reading: { nav: 'Reading corner', title: 'Books and learning', sec: 'Books and learning', tab: 'Books', text: ['Some things I’ve written, edited, or helped publish.'],
+    list: [['The Ruler’s Game', 'My dystopian story about a world ruled by AI', '#/p/rulers'], ['The Last Guest', 'A Homeric poem in iambic pentameter, written with Shanti', '#/p/lastguest'], ['The CETO Conspiracy', 'An anthology my class wrote and published', '#/p/ceto'], ['KLS literary journal', 'Co-founder, and Managing Editor of the Khranicle', '#/p/journal']], links: [['All my writing', '#/writing']] },
   garden: { nav: 'Garden', title: 'What I’m growing', sec: 'Projects', text: [],
-    list: [['Plasma and red blood cells', 'First-author research on how plasma changes cell shape', '#/p/rbc'], ['Swarm robotics', 'A mobile app that coordinates six small robots', '#/p/swarm'], ['iGEM synthetic biology', 'Gold medals in 2025 and 2026, team lead for 2027', '#/p/igem'], ['AI4Makers', 'An AI club where students build their own apps', '#/p/ai4m'], ['ForREST', 'Workshops on stress, memory, and studying', '#/p/forrest'], ['Synapse Sisters', 'The neuroscience club for girls that I founded', '#/p/synapse']], links: [['All projects', '#/index']] },
+    list: [['Plasma and red blood cells', 'First-author research on how plasma changes cell shape', '#/p/rbc'], ['Swarm robotics', 'A mobile app that coordinates six small robots', '#/p/swarm'], ['iGEM synthetic biology', 'Gold medals in 2025 and 2026, team lead for 2027', '#/p/igem'], ['AI4Makers', 'An AI club where students build their own apps', '#/p/ai4m'], ['ForREST', 'Workshops on stress, memory, and studying', '#/p/forrest'], ['Synapse Sisters', 'The neuroscience club for girls that I founded', '#/p/synapse'], ['VT Seva', 'Youth lead and Environmental Service Lead at a global nonprofit', '#/p/vtseva']], links: [['All my work', '#/work']] },
   pond: { nav: 'Pond', title: 'Memories', sec: 'Memories', text: ['Touch the water. Every ripple brings one up.'], memories: true, links: [] },
   clearing: { nav: 'Hidden clearing', title: 'You found the clearing', sec: 'Gallery', text: ['A gallery of websites I’ve made, for the groups I run, for school, and for myself.'],
     list: [['ForREST', 'growwforrest.org', 'https://www.growwforrest.org'], ['Synapse Sisters', 'synapse-sisters.vercel.app', 'https://synapse-sisters.vercel.app'], ['KLS STEAM', 'Our student literary journal, set in a night sky', 'https://kls-steam.vercel.app'], ['The Water Clock Project', 'Five containers draining in 3D, with the calculus', 'https://water-clock-calc-summative.vercel.app'], ['iGEM team wiki', 'The Cluck is Ticking, 2026', 'https://2026.igem.wiki/khanlab-bayarea/']], links: [['More about these', '#/p/websites']] }
@@ -38,7 +38,7 @@ const SECRETS = [
 const STONES = [
   'Under this stone: 98.43 volunteer hours with Girl Scouts.',
   'Under this stone: I visited five senior homes to teach people how to spot online scams.',
-  'Under this stone: I was CEO of our school Student Store for a year.'
+  'Under this stone: more than 100 hours of service with VT Seva, and a Gold award for them.'
 ];
 const MEMORIES = [
   ['March 2023', 'My first IEEE poster, about robots that move as a swarm.'],

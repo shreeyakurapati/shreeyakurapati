@@ -17,6 +17,7 @@ vision:'<rect x="7" y="16" width="50" height="34" rx="6"/><path d="M22 16l4-7h12
 rubberduck:'<path d="M24 41c-6-4-9-9-9-15a17 17 0 0 1 34 0c0 6-3 11-9 15v6H24z"/><path d="M26 53h12M28 58h8"/><path class="g" d="M32 47V33l-5-5M32 33l5-5"/>',
 forrest:'<path d="M32 58V31"/><path d="M32 7c-12 8-18 16-18 25a18 18 0 0 0 36 0c0-9-6-17-18-25z"/><path class="g" d="M32 42l-8-7M32 35l7-7"/>',
 synapse:'<path d="M4 18h14q10 0 10 12"/><circle cx="26" cy="35" r="7"/><path d="M60 50H46q-8 0-9-8"/><path d="M33 44a9 9 0 0 1 15-4"/><circle class="g f" cx="33" cy="38" r="1.6"/><circle class="g f" cx="37" cy="36" r="1.6"/><circle class="g f" cx="35" cy="41" r="1.6"/>',
+vtseva:'<path d="M32 40V20"/><path d="M32 28c-9 0-14-4-14-12 9 0 14 4 14 12zM32 23c0-8 5-13 14-14 0 9-5 14-14 14z"/><path class="g" d="M8 42c6-3 11-2 15 2h9c4 0 4 6 0 6h-9M36 47l13-8c4-2 8 2 5 5-7 7-14 12-22 12-9 0-14-2-24-3"/>',
 service:'<path d="M32 52S11 39 11 24a10.5 10.5 0 0 1 21-3 10.5 10.5 0 0 1 21 3c0 15-21 28-21 28z"/><path class="g" d="M22 26h8l3-6 4 12 3-6h6"/>',
 silver:'<path d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z"/><path class="g" d="M23 32l7 7 12-14"/>',
 ai4m:'<rect x="18" y="18" width="28" height="28" rx="4"/><rect class="g" x="26" y="26" width="12" height="12" rx="2"/><path d="M24 10v8M32 10v8M40 10v8M24 46v8M32 46v8M40 46v8M10 24h8M10 32h8M10 40h8M46 24h8M46 32h8M46 40h8"/>',
