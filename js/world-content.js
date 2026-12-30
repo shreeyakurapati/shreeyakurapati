@@ -7,7 +7,7 @@ const HINT = 'Explore my little world';
 const PLACES = {
   house: { nav: 'Main house', title: 'Hi, I’m Shreeya', sec: 'About me', tab: 'About',
     text: ['I’m a high school sophomore at Khan Lab School in Mountain View. I’m interested in neuroscience, AI, and biology, and I spend most of my time on research, student groups, and writing. I’m also a youth lead at VT Seva, a global nonprofit.',
-      'Why pandas? We both like noodles, we both do kung fu, and we’re both calm and fond of a routine. I’m also playful, curious, and smart, like they are.'],
+      'Why pandas? I see a lot of myself in them. We both like noodles and kung fu, and we’re both pretty calm and like our routines. They’re also playful, curious, and smart, and I try to be too.'],
     links: [['More about me', '#/about'], ['Resume', '#/resume']] },
   bamboo: { nav: 'Bamboo forest', title: 'Things I’m into', sec: 'Interests',
     text: ['Each paper strip tied to the bamboo is one of my interests. Touch one to read it. A few stalks without strips are hiding something.'], links: [['How they all connect', '#/map']] },
