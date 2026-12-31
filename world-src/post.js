@@ -10,7 +10,7 @@ const fs = (u, f, o = {}) => new THREE.ShaderMaterial({ uniforms: u, vertexShade
 export class Post {
   constructor(renderer, U, q) {
     this.r = renderer; this.q = q; const HF = { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: false };
-    this.A = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: q.low ? 2 : 4 }); this.A.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
+    this.A = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: q.low || devicePixelRatio > 1.4 ? 2 : 4 }); this.A.depthTexture = new THREE.DepthTexture(4, 4, THREE.UnsignedIntType);
     this.ao = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false }); this.ao2 = this.ao.clone(); this.B = new THREE.WebGLRenderTarget(4, 4, HF); this.C = new THREE.WebGLRenderTarget(4, 4, HF);
     this.mips = Array.from({ length: 5 }, () => [new THREE.WebGLRenderTarget(4, 4, HF), new THREE.WebGLRenderTarget(4, 4, HF)]);
     this.cam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1); this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); this.quad.frustumCulled = false; this.sc = new THREE.Scene(); this.sc.add(this.quad);

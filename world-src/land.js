@@ -96,14 +96,14 @@ export function rockGeo(seed, flat = .7, det = 6) {
   g.computeVertexNormals(); return g;
 }
 export function buildStones(scene, q) {
-  const r = rng(5), mat = stoneMaterial(1), vars = [1, 2, 3, 4].map(i => rockGeo(i * 13, .62 + i * .05)), sets = [[], [], [], []], P = [];
-  const put = (x, z, s, sink = .3, sy = 1) => { P.push([x, z, s]); sets[Math.floor(r() * 4)].push(mat4(x, height(x, z) + s * (.42 - sink), z, (r() - .5) * .3, r() * 6.3, (r() - .5) * .3, new THREE.Vector3(s, s * sy * (.8 + r() * .5), s * (.75 + r() * .4)))); };
+  const r = rng(5), mat = stoneMaterial(1), vars = [1, 2, 3, 4].map(i => rockGeo(i * 13, .62 + i * .05)), tiny = [1, 2].map(i => rockGeo(i * 17, .7, 1)), small = [[], []], sets = [[], [], [], []], P = [];
+  const put = (x, z, s, sink = .3, sy = 1) => { P.push([x, z, s]); const w = Math.floor(r() * 4); (s < .17 ? small[w % 2] : sets[w]).push(mat4(x, height(x, z) + s * (.42 - sink), z, (r() - .5) * .3, r() * 6.3, (r() - .5) * .3, new THREE.Vector3(s, s * sy * (.8 + r() * .5), s * (.75 + r() * .4)))); };
   for (let i = 0, c = 0; i < 40000 && c < 170; i++) { const x = (r() * 2 - 1) * 13, z = -1.5 + r() * 12, d = pondSD(x, z); if (d < -.12 || d > .32 || edge(x, z) > .97) continue; const s = r() < .22 ? .42 + r() * .36 : .13 + r() * .2; if (P.some(p => Math.hypot(p[0] - x, p[1] - z) < (p[2] + s) * .74) || (pathD(x, z) < .75 && s > .2) || Math.hypot(x - 2.5, z - 5.5) < 1 && s > .2) continue; put(x, z, s, .25); c++; }
   // larger set-piece groups
   [[11.2, -.9, .95, 1.5], [10.3, -1.2, .6, 1.2], [11.6, .5, .7, 1.1], [12.3, -.4, .8, 1.3], [-5.3, 5.9, .55, 1.1], [-4.7, 5.5, .35, 1], [-10.8, 6.6, .75, 1.2], [-10, 7.3, .45, 1], [8.0, -6.9, .6, 1.2], [11.6, -5.6, .7, 1.4], [-6.9, .1, .5, 1.1], [7.6, 7.6, .7, 1], [8.5, 7.3, .42, 1], [-12.6, 2.6, .8, 1.1], [.6, 9.1, .5, 1], [6.1, -2.7, .45, 1], [12.9, 6.9, .7, 1]].forEach(a => put(a[0], a[1], a[2], .22, a[3]));
   for (let i = 0; i < 260; i++) { const x = (r() * 2 - 1) * 15, z = (r() * 2 - 1) * 11; if (edge(x, z) > .96 || houseD(x, z) < .3 || pondSD(x, z) < .1) continue; put(x, z, .04 + r() * .09, .3); }
   for (let i = 0; i < 40; i++) { const a = r() * 6.28, d = Math.sqrt(r()) * .8; const x = 9 + (r() - .5) * 4, z = 2 + (r() - .5) * 4; if (pondSD(x, z) < -.3) put(x, z, .08 + r() * .12, .3); }
-  sets.forEach((s, i) => { const m = instMesh(vars[i], mat, s); scene.add(m); });
+  sets.forEach((s, i) => { const m = instMesh(vars[i], mat, s); scene.add(m); }); small.forEach((s, i) => scene.add(instMesh(tiny[i], mat, s)));
   // stepping stones along the paths
   const flat = [7, 8, 9].map(i => { const g = rockGeo(i * 31, .2, 5), p = g.attributes.position; for (let k = 0; k < p.count; k++) if (p.getY(k) > .1) p.setY(k, .1 + (p.getY(k) - .1) * .2); g.computeVertexNormals(); return g; }), fs = [[], [], []];
   for (const k in PATHS) { const c = new THREE.CatmullRomCurve3(PATHS[k].map(p => new THREE.Vector3(p[0], 0, p[1]))), L = c.getLength(), n = Math.floor(L / .62); for (let i = 0; i <= n; i++) { const p = c.getPointAt(i / n), t = c.getTangentAt(i / n), o = (i % 2 - .5) * .2 + (r() - .5) * .1, x = p.x - t.z * o, z = p.z + t.x * o, s = .27 + r() * .09; if (edge(x, z) > .97) continue; fs[i % 3].push(mat4(x, height(x, z) + .0, z, 0, r() * 6.3, 0, new THREE.Vector3(s * 1.1, s * .8, s * .85))); } }

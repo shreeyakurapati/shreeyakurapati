@@ -10,6 +10,7 @@ To change the 3D scene, edit the files here, then run `npm install` once and `np
 - `exhibits.js`: the small exhibit on each project page
 - `panda.js`: panda anatomy, fur, poses, behavior
 - `life.js`: koi, fireflies, falling leaves, sound
+- `split.js`: skips parts of the garden that are out of view
 - `post.js`: water, fog, ambient occlusion, depth of field, color
 - `main.js`: light for each time of day, camera, the scroll-through, clicks, and the page headers
 - `ui.js`, `style.css`: text and controls
