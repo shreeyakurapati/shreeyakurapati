@@ -4,6 +4,10 @@ window.WORLD_CONTENT=(()=>{
 const NAME = 'Shreeya Kurapati';
 const HINT = 'Explore my little world';
 
+/* the tabs at the top, and the end of the walk: name, link, one line */
+const TABS = [['Work', '#/work', 'Research, groups, and things I’ve built'], ['Writing', '#/writing', 'Books, poetry, journals, and notes'], ['About', '#/about', 'Who I am, my resume, and why pandas']];
+const END = ['That’s the garden', 'Everything here has a longer version. Pick a page to read more.'];
+
 const PLACES = {
   house: { nav: 'Main house', title: 'Hi, I’m Shreeya', sec: 'About me', tab: 'About',
     text: ['I’m a high school sophomore at Khan Lab School in Mountain View. I’m interested in neuroscience, AI, and biology, and I spend most of my time on research, student groups, and writing. I’m also a youth lead at VT Seva, a global nonprofit.',
@@ -55,5 +59,5 @@ const PANDAS = {
   hide: ['Someone is hiding here', 'You found the shy one. Smart pandas pick good hiding spots.'],
   kungfu: ['Practicing kung fu', 'We both do kung fu. I’m a second-degree black belt, so his belt has two stripes too.']
 };
-return {NAME, HINT, PLACES, INTERESTS, SECRETS, STONES, MEMORIES, PANDAS};
+return {NAME, HINT, PLACES, INTERESTS, SECRETS, STONES, MEMORIES, PANDAS, TABS, END};
 })();

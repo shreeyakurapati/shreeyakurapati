@@ -7,8 +7,9 @@ To change the 3D scene, edit the files here, then run `npm install` once and `np
 - `land.js`: terrain, pond, paths, rocks, and where everything stands
 - `house.js`: house, roofs, bridges, gate, lanterns
 - `flora.js`: bamboo, shrubs, flowers, maple, lily pads
+- `exhibits.js`: the small exhibit on each project page
 - `panda.js`: panda anatomy, fur, poses, behavior
 - `life.js`: koi, fireflies, falling leaves, sound
 - `post.js`: water, fog, ambient occlusion, depth of field, color
-- `main.js`: light for each time of day, camera, clicks
+- `main.js`: light for each time of day, camera, the scroll-through, clicks, and the page headers
 - `ui.js`, `style.css`: text and controls
